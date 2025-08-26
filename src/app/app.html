@@ -1,0 +1,35 @@
+<div class="stopwatch">
+  <svg class="progress-ring" width="200" height="200">
+    <!-- background track -->
+    <circle
+      class="progress-ring__circle--bg"
+      stroke="#444"
+      stroke-width="10"
+      fill="transparent"
+      r="90"
+      cx="100"
+      cy="100"
+    />
+    <!-- animated progress -->
+    <circle
+      class="progress-ring__circle"
+      stroke="dodgerblue"
+      stroke-width="10"
+      fill="transparent"
+      r="90"
+      cx="100"
+      cy="100"
+      [attr.stroke-dasharray]="strokeDasharray"
+      [attr.stroke-dashoffset]="strokeDashoffset"
+      stroke-linecap="round"
+    />
+  </svg>
+
+  <div class="time">{{ minutes }}:{{ seconds }}</div>
+
+  <div class="controls">
+    <button (click)="startTimer()">Start</button>
+    <button (click)="stopTimer()">Stop</button>
+    <button (click)="resetTimer()">Reset</button>
+  </div>
+</div>
